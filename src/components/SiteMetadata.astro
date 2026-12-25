@@ -1,0 +1,113 @@
+---
+import { getImage } from 'astro:assets';
+import skewerPlate from '../assets/line_oa_chat_261224_151114.jpg';
+import exterior from '../assets/line_oa_chat_261224_151123.jpg';
+import logo from '../assets/generated/kushimaru-logo.png';
+import { menu, shop } from '../data/shop';
+
+const canonical = new URL('/', Astro.site).href;
+const title = `${shop.name}（クシマル）｜埼玉・川口市鳩ヶ谷の炭火焼き鳥`;
+const description = `埼玉県川口市、${shop.access}の「${shop.name}（クシマル）」。備長炭で焼く串物や自慢の唐揚げのお品書き・価格、${shop.hours}の営業時間、店舗へのアクセスをご案内します。`;
+
+const [socialImage, storeImage, storeLogo] = await Promise.all([
+  getImage({ src: skewerPlate, width: 1200, height: 630, fit: 'cover', format: 'jpg' }),
+  getImage({ src: exterior, width: 900, format: 'jpg' }),
+  getImage({ src: logo, width: 512, format: 'png' }),
+]);
+const socialImageUrl = new URL(socialImage.src, canonical).href;
+const socialImageAlt = 'やきとり940の串の盛り合わせ';
+const restaurantId = `${canonical}#restaurant`;
+const websiteId = `${canonical}#website`;
+const menuId = `${canonical}#menu`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: `${shop.name}（クシマル）`,
+      url: canonical,
+      inLanguage: 'ja',
+      publisher: { '@id': restaurantId },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: 'ja',
+      isPartOf: { '@id': websiteId },
+      mainEntity: { '@id': restaurantId },
+    },
+    {
+      '@type': 'Restaurant',
+      '@id': restaurantId,
+      url: canonical,
+      name: shop.name,
+      alternateName: [`${shop.name}（${shop.reading}）`, 'やきとり クシマル'],
+      description: '埼玉県川口市の鳩ヶ谷駅一番出口から徒歩10分。備長炭で串を一本一本丁寧に焼き上げるやきとり店です。',
+      servesCuisine: '焼き鳥',
+      telephone: `+81-${shop.phone.slice(1)}`,
+      address: {
+        '@type': 'PostalAddress',
+        postalCode: shop.postalCode.replace(/^〒/, ''),
+        addressRegion: shop.addressRegion,
+        addressLocality: shop.addressLocality,
+        streetAddress: shop.streetAddress,
+        addressCountry: 'JP',
+      },
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+          .map(day => `https://schema.org/${day}`),
+        opens: shop.opens,
+        closes: shop.closes,
+      },
+      image: [socialImageUrl, new URL(storeImage.src, canonical).href],
+      logo: new URL(storeLogo.src, canonical).href,
+      sameAs: [shop.instagram],
+      hasMenu: { '@id': menuId },
+    },
+    {
+      '@type': 'Menu',
+      '@id': menuId,
+      name: 'やきとり940のお品書き',
+      url: menuId,
+      inLanguage: 'ja',
+      hasMenuItem: menu.map(({ name, description, price }) => ({
+        '@type': 'MenuItem',
+        name,
+        description,
+        offers: {
+          '@type': 'Offer',
+          price,
+          priceCurrency: 'JPY',
+        },
+      })),
+    },
+  ],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:site_name" content={shop.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={socialImageUrl} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={socialImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImageUrl} />
+<meta name="twitter:image:alt" content={socialImageAlt} />
+<script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />

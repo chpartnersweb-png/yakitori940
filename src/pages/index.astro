@@ -4,7 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import MenuSection from '../components/MenuSection.astro';
 import AccessSection from '../components/AccessSection.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { shop } from '../data/shop';
+import SiteMetadata from '../components/SiteMetadata.astro';
 import hero from '../assets/generated/charcoal-hero.png';
 import logo from '../assets/generated/kushimaru-logo.png';
 import turningSkewers from '../assets/generated/turning-skewers.png';
@@ -12,9 +12,6 @@ import charcoal from '../assets/generated/binchotan.png';
 import tableSkewers from '../assets/generated/table-skewers.png';
 import skewerPlate from '../assets/line_oa_chat_261224_151114.jpg';
 import '../styles/site.css';
-
-const title = `${shop.name}（クシマル）｜川口・鳩ヶ谷の炭火やきとり`;
-const description = `${shop.access}。備長炭で一本一本丁寧に焼き上げる串物と、アットホームな雰囲気のやきとり店です。お品書き・営業時間・店舗情報をご案内します。`;
 
 const story = [
   { title: ['備長炭で。'], image: charcoal, alt: '赤熱する備長炭のイメージ', position: 'charcoal' },
@@ -28,8 +25,7 @@ const story = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#171514" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <SiteMetadata />
     <link rel="icon" href="/940.png" type="image/png" />
     <style is:inline>
       @media (prefers-reduced-motion: no-preference) {

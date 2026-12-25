@@ -1,0 +1,37 @@
+---
+import { shop } from '../data/shop';
+import '../styles/site.css';
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/940.png" type="image/png" />
+    <title>ページが見つかりません｜{shop.name}</title>
+  </head>
+  <body>
+    <main class="content-width">
+      <p>{shop.name}（クシマル）</p>
+      <h1>ページが見つかりません</h1>
+      <p>お品書きや店舗情報はトップページからご覧いただけます。</p>
+      <a class="button button--red" href="/">トップページへ</a>
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 1.2rem;
+    padding-block: 3rem;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.65rem, 4.5vw, 3rem);
+  }
+</style>

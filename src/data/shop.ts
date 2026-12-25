@@ -4,15 +4,26 @@ import tomato from '../assets/generated/tomato-wrap.png';
 import sasami from '../assets/generated/plum-sasami.png';
 import karaage from '../assets/line_oa_chat_261224_151117.jpg';
 
+const addressRegion = '埼玉県';
+const addressLocality = '川口市';
+const streetAddress = '坂下町2-3-4';
+const opens = '17:00';
+const closes = '23:00';
+
 export const shop = {
   name: 'やきとり 940',
   reading: 'KUSHIMARU',
   phone: '048-282-8653',
   postalCode: '〒334-0003',
-  address: '埼玉県川口市坂下町2-3-4',
+  address: `${addressRegion}${addressLocality}${streetAddress}`,
+  addressRegion,
+  addressLocality,
+  streetAddress,
   access: '鳩ヶ谷駅一番出口から徒歩10分',
   days: '火曜日～土曜日・祝日',
-  hours: '17:00～23:00',
+  hours: `${opens}～${closes}`,
+  opens,
+  closes,
   closed: '日曜日、月曜日',
   instagram: 'https://www.instagram.com/940_hatogaya',
 };
