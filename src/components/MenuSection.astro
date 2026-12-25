@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { menu } from '../data/shop';
+---
+
+<section class="menu-section" id="menu" tabindex="-1" aria-labelledby="menu-title">
+  <div class="content-width">
+    <header class="section-heading menu-heading" data-enter>
+      <h2 id="menu-title" data-enter-copy>お品書き</h2>
+      <p id="menu-image-note" data-enter-copy>※串物4品の写真はイメージです。</p>
+    </header>
+    <ul class="menu-grid">
+      {menu.map(({ name, price, image, featured, description }) => (
+        <li class:list={['menu-item', { 'menu-item--featured': featured }]} data-enter
+          aria-describedby={featured ? undefined : 'menu-image-note'}>
+          <div class="menu-item__photo" data-enter-photo>
+            <Image src={image} alt="" widths={[360, 640, 880, 1120]}
+              sizes="(min-width: 76rem) 670px, (min-width: 48rem) 59vw, 94vw"
+              format="webp" loading="lazy" />
+          </div>
+          <div class="menu-item__label" data-enter-copy>
+            <h3>{name}</h3>
+            <p class="menu-item__price"><strong>{price}</strong><span>円</span></p>
+            <p class="menu-item__description">{description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import exterior from '../assets/line_oa_chat_261224_151123.jpg';
+import { shop, mapLink, phoneLink } from '../data/shop';
+---
+
+<section class="access-section" id="access" tabindex="-1" aria-labelledby="access-title">
+  <div class="access-grid content-width">
+    <div class="access-info" data-enter>
+      <header class="section-heading"><h2 id="access-title" data-enter-copy>店舗情報</h2></header>
+      <p class="access-name">{shop.name}<span lang="en">{shop.reading}</span></p>
+      <dl>
+        <div><dt>住所</dt><dd>{shop.postalCode}<br />{shop.address}</dd></div>
+        <div><dt>アクセス</dt><dd>{shop.access}</dd></div>
+        <div><dt>営業時間</dt><dd>{shop.days}<br />{shop.hours}</dd></div>
+        <div><dt>定休日</dt><dd>{shop.closed}</dd></div>
+        <div><dt>電話番号</dt><dd><a href={phoneLink}>{shop.phone}</a></dd></div>
+      </dl>
+      <div class="actions">
+        <a class="button button--red" href={phoneLink}>電話する</a>
+        <a class="button button--outline" href={mapLink}>地図で経路を見る</a>
+      </div>
+    </div>
+    <figure class="shop-photo" data-enter>
+      <div class="shop-photo__frame" data-enter-photo>
+        <Image src={exterior} alt="白地に黒と赤の940の看板と、赤い提灯がある店舗の入口"
+          widths={[400, 640, 840, 1100]} sizes="(min-width: 76rem) 480px, (min-width: 48rem) 44vw, 94vw"
+          format="webp" loading="lazy" />
+      </div>
+      <figcaption>白い「940」の看板が目印です。</figcaption>
+    </figure>
+  </div>
+</section>

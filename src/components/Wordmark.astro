@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/generated/kushimaru-logo.png';
+import { shop } from '../data/shop';
+
+const { sizes = '100px' } = Astro.props as { sizes?: string };
+---
+
+<a class="wordmark" href="#top" aria-label={`${shop.name}（クシマル） トップへ`}>
+  <Image src={logo} alt="" widths={[112, 224, 448]} sizes={sizes} format="webp" />
+</a>

@@ -1,0 +1,40 @@
+---
+import { mapLink, phoneLink, shop, siteLinks } from '../data/shop';
+import Wordmark from './Wordmark.astro';
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <Wordmark />
+    <nav class="desktop-nav" aria-label="メインナビゲーション">
+      {siteLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
+      <a class="button button--red header-phone" href={phoneLink}>{shop.phone}</a>
+    </nav>
+    <details class="mobile-nav" data-lenis-prevent>
+      <summary aria-controls="mobile-navigation">
+        <span class="menu-label">
+          <span class="menu-label__open">メニュー</span>
+          <span class="menu-label__close">閉じる</span>
+        </span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </summary>
+      <nav class="mobile-panel" id="mobile-navigation" aria-label="メインナビゲーション">
+        <ul class="mobile-panel__links">
+          {siteLinks.map(({ href, label, detail }) => (
+            <li>
+              <a href={href}><strong>{label}</strong><span>{detail}</span></a>
+            </li>
+          ))}
+        </ul>
+        <div class="mobile-panel__visit">
+          <p>{shop.access}<br />{shop.days} {shop.hours}</p>
+          <div class="mobile-panel__actions">
+            <a class="button button--red" href={phoneLink}>電話する</a>
+            <a class="button button--outline" href={mapLink}>地図で見る</a>
+          </div>
+          <a class="mobile-panel__social" href={shop.instagram}>Instagram <span>@940_hatogaya</span></a>
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>

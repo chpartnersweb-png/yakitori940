@@ -1,16 +1,216 @@
 ---
+import { Image } from 'astro:assets';
+import SiteHeader from '../components/SiteHeader.astro';
+import MenuSection from '../components/MenuSection.astro';
+import AccessSection from '../components/AccessSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { shop } from '../data/shop';
+import hero from '../assets/generated/charcoal-hero.png';
+import logo from '../assets/generated/kushimaru-logo.png';
+import turningSkewers from '../assets/generated/turning-skewers.png';
+import charcoal from '../assets/generated/binchotan.png';
+import tableSkewers from '../assets/generated/table-skewers.png';
+import skewerPlate from '../assets/line_oa_chat_261224_151114.jpg';
+import '../styles/site.css';
+
+const title = `${shop.name}（クシマル）｜川口・鳩ヶ谷の炭火やきとり`;
+const description = `${shop.access}。備長炭で一本一本丁寧に焼き上げる串物と、アットホームな雰囲気のやきとり店です。お品書き・営業時間・店舗情報をご案内します。`;
+
+const story = [
+  { title: ['備長炭で。'], image: charcoal, alt: '赤熱する備長炭のイメージ', position: 'charcoal' },
+  { title: ['一本一本、', '丁寧に。'], image: turningSkewers, alt: '焼き台で串を返す手元のイメージ', position: 'grill' },
+  { title: ['焼きたてを、', '食卓へ。'], image: tableSkewers, alt: '木の卓上に並ぶ串皿のイメージ', position: 'table' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171514" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/940.png" type="image/png" />
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        html:is([data-hero-intro="preparing"], [data-hero-intro="waiting"]) .hero-aperture {
+          clip-path: inset(0 48%);
+        }
+        html:is([data-hero-intro="preparing"], [data-hero-intro="waiting"]) .hero-copy {
+          opacity: 0;
+        }
+      }
+    </style>
+    <script is:inline>
+      if (!location.hash || location.hash === '#top') {
+        const root = document.documentElement;
+        root.dataset.heroIntro = 'preparing';
+        window.setTimeout(() => {
+          if (root.dataset.heroIntro === 'preparing') delete root.dataset.heroIntro;
+        }, 4000);
+      }
+    </script>
+  </head>
+  <body id="top" tabindex="-1">
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <p class="hero-location">川口・鳩ヶ谷の炭火やきとり</p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-title__name">やきとり</span>
+            <Image class="hero-title__logo" src={logo} alt="940（クシマル）"
+              widths={[256, 480, 720, 1024]} sizes="(min-width: 89rem) 512px, (min-width: 48rem) 36vw, 56vw"
+              format="webp" loading="eager" />
+          </h1>
+          <div class="hero-frame">
+            <div class="hero-aperture">
+              <Image class="hero-photo" src={hero} alt="赤く熱を帯びた備長炭の上で焼くやきとりのイメージ"
+                widths={[480, 720, 960, 1200, 1450]} sizes="(min-width: 90rem) 1152px, (min-width: 48rem) 83vw, 94vw"
+                format="webp" loading="eager" fetchpriority="high" />
+            </div>
+            <p class="hero-copy"><span>備長炭で、</span><span>一本ずつ。</span></p>
+          </div>
+          <script is:inline>
+            (() => {
+              const frame = document.currentScript.previousElementSibling;
+              const photo = frame.querySelector('.hero-photo');
+              const aperture = frame.querySelector('.hero-aperture');
+              const root = document.documentElement;
+              const isTopRoute = () => !location.hash || location.hash === '#top';
+              const isVisible = () => {
+                const bounds = frame.getBoundingClientRect();
+                return bounds.bottom > 0 && bounds.top < innerHeight;
+              };
+              let openingId = 0;
+              let observer;
+              let fallback;
+
+              function clearEntry() {
+                window.clearTimeout(fallback);
+                delete root.dataset.heroIntro;
+              }
+
+              function showHero() {
+                observer?.disconnect();
+                window.clearTimeout(fallback);
+                const id = ++openingId;
+                if (!isTopRoute()) {
+                  clearEntry();
+                  return;
+                }
+
+                root.dataset.heroIntro = 'waiting';
+                fallback = window.setTimeout(clearEntry, 4000);
+
+                async function begin() {
+                  if (typeof photo.decode === 'function') {
+                    try { await photo.decode(); } catch { /* Fall back to the current image state. */ }
+                  }
+
+                  // Leave a paint opportunity for the centered strip before opening it,
+                  // including when the browser serves an already-decoded image.
+                  requestAnimationFrame(() => requestAnimationFrame(() => {
+                    if (id !== openingId || root.dataset.heroIntro !== 'waiting') return;
+                    if (!photo.naturalWidth || !isTopRoute() || !isVisible()) {
+                      clearEntry();
+                      return;
+                    }
+                    window.clearTimeout(fallback);
+                    root.dataset.heroIntro = 'opening';
+                    fallback = window.setTimeout(clearEntry, 2500);
+                  }));
+                }
+
+                if (isVisible()) {
+                  begin();
+                } else {
+                  observer = new IntersectionObserver((entries) => {
+                    if (id !== openingId || !entries.some((entry) => entry.isIntersecting)) return;
+                    observer.disconnect();
+                    begin();
+                  });
+                  observer.observe(frame);
+                }
+              }
+
+              aperture.addEventListener('animationend', (event) => {
+                if (event.target === aperture && root.dataset.heroIntro === 'opening') clearEntry();
+              });
+              window.addEventListener('hashchange', showHero);
+              window.addEventListener('pageshow', (event) => {
+                if (event.persisted && isVisible()) showHero();
+              });
+              document.addEventListener('click', (event) => {
+                const link = event.target instanceof Element && event.target.closest('a[href="#top"]');
+                if (link && location.hash === '#top' && !event.defaultPrevented &&
+                  !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+                  requestAnimationFrame(showHero);
+                }
+              });
+              showHero();
+            })();
+          </script>
+          <div class="hero-links">
+            <a class="hero-scroll" href="#about">お店について</a>
+            <div class="actions">
+              <a class="button button--red" href="#menu">お品書き</a>
+              <a class="button button--outline" href="#access">店舗情報</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about content-width" id="about" tabindex="-1" aria-labelledby="about-title">
+        <div class="about-intro" data-enter>
+          <header class="section-heading"><h2 id="about-title" data-enter-copy>お店について</h2></header>
+          <p class="about-lead" data-enter-copy>備長炭で焼く串を、<br />鳩ヶ谷で。</p>
+          <div class="about-copy" data-enter-copy>
+            <p>やきとり 940（クシマル）は、鳩ヶ谷駅一番出口から歩いて10分のやきとり店です。備長炭で串を一本一本丁寧に焼き上げ、アットホームな雰囲気でお迎えします。</p>
+            <p>レバーバターやハラミニンニクだれのコクのある串から、肉巻きトマトやささみ梅まで。味わいの違う串を組み合わせて、自慢の唐揚げも一緒にお楽しみください。</p>
+          </div>
+        </div>
+        <figure class="about-plate" data-enter>
+          <div data-enter-photo>
+            <Image src={skewerPlate} alt="青いしま模様の皿に並んだやきとり940の串の盛り合わせ"
+              widths={[400, 640, 900, 1200]} sizes="(min-width: 76rem) 720px, (min-width: 48rem) 62vw, 94vw"
+              format="webp" loading="lazy" />
+          </div>
+          <figcaption data-enter-copy>串の盛り合わせ</figcaption>
+        </figure>
+      </section>
+
+      <section class="story" aria-label="炭火で焼き上げる串" data-story>
+        <div class="story-window">
+          <div class="story-track">
+            {story.map(({ title, image, alt, position }) => (
+              <figure class:list={['story-panel', `story-panel--${position}`]} data-enter>
+                <div class="story-frame" data-enter-photo>
+                  <Image src={image} alt={alt} widths={[480, 720, 960, 1280]}
+                    sizes="(min-width: 62rem) 78vw, (min-width: 48rem) 82vw, 94vw"
+                    format="webp" loading="lazy" />
+                </div>
+                <figcaption data-enter-copy>{title.map((line) => <span>{line}</span>)}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div class="story-controls content-width">
+            <div class="story-progress" aria-hidden="true">
+              {story.map(() => <span></span>)}
+            </div>
+            <a class="story-skip" href="#menu">お品書きへ</a>
+          </div>
+        </div>
+      </section>
+
+      <MenuSection />
+      <AccessSection />
+    </main>
+
+    <SiteFooter />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
 </html>

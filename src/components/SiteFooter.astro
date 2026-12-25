@@ -1,0 +1,40 @@
+---
+import { mapLink, phoneLink, shop, siteLinks } from '../data/shop';
+import Wordmark from './Wordmark.astro';
+---
+
+<footer class="site-footer" aria-label="やきとり940 フッター">
+  <div class="footer-main content-width">
+    <div class="footer-brand">
+      <Wordmark sizes="(min-width: 83rem) 224px, (min-width: 58rem) 17vw, 158px" />
+      <p class="footer-brand__place">{shop.access}</p>
+      <a class="button button--outline footer-map" href={mapLink}>地図で経路を見る</a>
+    </div>
+
+    <div class="footer-hours">
+      <h2>営業時間</h2>
+      <p class="footer-hours__time">{shop.hours}</p>
+      <p>{shop.days}</p>
+      <p class="footer-hours__closed">定休日　{shop.closed}</p>
+      <address>{shop.postalCode}<br />{shop.address}</address>
+    </div>
+
+    <div class="footer-contact">
+      <h2>お問い合わせ</h2>
+      <a class="footer-phone" href={phoneLink}>{shop.phone}</a>
+      <a class="button footer-instagram" href={shop.instagram}>
+        <span class="instagram-icon" aria-hidden="true"></span>
+        <span>Instagram<span class="footer-instagram__account">@940_hatogaya</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-bottom__inner content-width">
+      <nav aria-label="フッターナビゲーション">
+        {siteLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
+      </nav>
+      <a class="footer-top" href="#top">ページ上部へ</a>
+    </div>
+  </div>
+</footer>
